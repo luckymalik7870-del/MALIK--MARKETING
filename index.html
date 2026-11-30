@@ -183,18 +183,186 @@ section{padding:70px 6%}
 </section>
 
 <!-- CONTACT -->
+
+<!-- PREMIUM CONTACT SECTION -->
 <section class="contact" id="contact">
+
   <div class="section-head">
-    <div class="tag">Get In Touch</div>
-    <h2>Let's Grow Together</h2>
-    <p>Have a project in mind? Let's discuss how we can help.</p>
+    <div class="tag">GET IN TOUCH</div>
+    <h2>Let's Connect Together</h2>
+    <p>Have a project in mind? Send us a message.</p>
   </div>
-  <div class="contact-box">
-    <h3>Malik Marketing</h3>
-    <p>📞 8809616254</p>
-    <p>Available for business enquiries and projects.</p>
-    <a href="tel:8809616252" class="btn">Call Now</a>
-    <a href="https://wa.me/918809616252" target="_blank" class="btn">WhatsApp Us</a>
+
+  <div class="contact-container">
+
+    <!-- CONTACT FORM -->
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+
+      <form id="contactForm">
+
+        <input type="text" id="name"
+          placeholder="Your Full Name" required>
+
+        <input type="email" id="email"
+          placeholder="Your Email Address" required>
+
+        <input type="tel" id="phone"
+          placeholder="Your Phone Number" required>
+
+        <textarea id="message"
+          placeholder="Write Your Message..."
+          rows="5" required></textarea>
+
+        <button type="submit" class="send-btn">
+          Send Message →
+        </button>
+
+      </form>
+    </div>
+
+    <!-- CONTACT INFORMATION -->
+    <div class="contact-info">
+      <h3>Contact Information</h3>
+
+      <p>📞 8809616252</p>
+      <p>📍 Ranchi, Jharkhand, India</p>
+      <p>💬 WhatsApp Available</p>
+
+      <a href="tel:8809616252" class="contact-btn">
+        Call Now
+      </a>
+
+      <a href="https://wa.me/918809616252"
+         target="_blank" class="contact-btn">
+        WhatsApp Us
+      </a>
+
+      <!-- GOOGLE MAP -->
+      <h3 class="map-heading">Our Location</h3>
+
+      <iframe
+        src="https://maps.google.com/maps?q=Ranchi,Jharkhand,India&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="270"
+        style="border:0;border-radius:12px;"
+        loading="lazy"
+        allowfullscreen>
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
+<style>
+.contact{
+  background:#fffdf8;
+  color:#222;
+  padding:85px 8%;
+}
+
+.contact-container{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:30px;
+  max-width:1100px;
+  margin:auto;
+}
+
+.contact-form,.contact-info{
+  background:white;
+  padding:30px;
+  border:1px solid #e8d6b5;
+  border-radius:14px;
+  box-shadow:0 10px 30px #b58a3c12;
+}
+
+.contact-form h3,.contact-info h3{
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  margin-bottom:22px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:15px;
+  margin-bottom:16px;
+  border:1px solid #e5dccb;
+  border-radius:7px;
+  font-family:inherit;
+  font-size:14px;
+  outline:none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus{
+  border-color:#b58a3c;
+}
+
+.send-btn,.contact-btn{
+  display:inline-block;
+  padding:14px 22px;
+  background:#b58a3c;
+  color:white;
+  border:0;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:700;
+  cursor:pointer;
+  margin:5px 5px 5px 0;
+}
+
+.send-btn:hover,.contact-btn:hover{
+  background:#8d682b;
+}
+
+.contact-info p{
+  margin:15px 0;
+  color:#555;
+}
+
+.map-heading{
+  margin-top:28px;
+}
+
+@media(max-width:768px){
+  .contact-container{
+    grid-template-columns:1fr;
+  }
+  .contact{
+    padding:65px 5%;
+  }
+}
+</style>
+
+<script>
+document.getElementById("contactForm")
+.addEventListener("submit",function(e){
+
+  e.preventDefault();
+
+  const name=document.getElementById("name").value;
+  const email=document.getElementById("email").value;
+  const phone=document.getElementById("phone").value;
+  const message=document.getElementById("message").value;
+
+  const text=
+    "New Enquiry - Malik Marketing\n\n"+
+    "Name: "+name+"\n"+
+    "Email: "+email+"\n"+
+    "Phone: "+phone+"\n"+
+    "Message: "+message;
+
+  const whatsappURL=
+    "https://wa.me/918809616252?text="+
+    encodeURIComponent(text);
+
+  window.open(whatsappURL,"_blank");
+
+  // Email sending requires a configured email service.
+});
+</script>
   </div>
 </section>
 
