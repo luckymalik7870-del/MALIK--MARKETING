@@ -88,16 +88,133 @@ section{padding:70px 6%}
 </nav>
 
 <!-- HOME -->
-<section class="hero" id="home">
-  <div class="hero-content">
-    <div class="tag">Welcome To Malik Marketing</div>
-    <h1>We Build Brands.<br>We Create <span>Growth.</span></h1>
-    <p>Helping businesses grow in the digital world with creative marketing, powerful strategies and professional digital solutions.</p>
-    <a href="#services" class="btn">Explore Services →</a>
-    <a href="#contact" class="btn btn-outline">Contact Me</a>
-  </div>
-  <div class="hero-art">MALIK<br>MARKETING</div>
-</section>
+
+.hero {
+  min-height: 680px;
+  padding: 100px 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 45px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background:
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(181,138,60,0.22),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 10% 90%,
+      rgba(225,194,135,0.20),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #fffaf0 45%,
+      #f1e2c3 100%
+    );
+}
+
+/* Animated Golden Light */
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: rgba(181,138,60,0.13);
+  filter: blur(65px);
+  top: 10%;
+  right: 15%;
+  animation: goldenGlow 7s ease-in-out infinite alternate;
+  z-index: -1;
+}
+
+/* Elegant Gold Border */
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border: 1px solid rgba(181,138,60,0.3);
+  transform: rotate(45deg);
+  right: 7%;
+  bottom: -90px;
+  animation: rotateGold 18s linear infinite;
+  z-index: -1;
+}
+
+@keyframes goldenGlow {
+  0% {
+    transform: translate(0,0) scale(0.9);
+  }
+  100% {
+    transform: translate(-40px,35px) scale(1.3);
+  }
+}
+
+@keyframes rotateGold {
+  to {
+    transform: rotate(405deg);
+  }
+}
+
+/* Hero Content Animation */
+.hero-content {
+  animation: fadeUp 1s ease both;
+}
+
+.hero-art {
+  animation: floatArt 5s ease-in-out infinite;
+  box-shadow: 0 25px 60px rgba(181,138,60,0.16);
+  border: 1px solid rgba(181,138,60,0.5);
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatArt {
+  0%,100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* Premium Button */
+.hero .btn {
+  box-shadow: 0 8px 22px rgba(181,138,60,0.22);
+  transition: all 0.35s ease;
+}
+
+.hero .btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 30px rgba(181,138,60,0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero::before,
+  .hero::after,
+  .hero-content,
+  .hero-art {
+    animation: none;
+  }
+}
+
+    
 
 <!-- ABOUT -->
 <section class="about" id="about">
